@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "5648",
+      "name": "Hello ",
+      "email": "world@gmail.com",
+      "job": "none",
+      "department": "Engineering"
+    },
+    {
+      "id": "d2fb",
+      "name": "John Doe",
+      "email": "john@doe",
+      "job": "cleaner",
+      "department": "Engineering"
+    }
+  ]
+}

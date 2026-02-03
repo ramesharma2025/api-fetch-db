@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User Management | CRUD App</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f6f8;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        background: linear-gradient(135deg, #4f46e5, #6366f1);
+        color: white;
+        padding: 20px 40px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      header h1 {
+        font-size: 28px;
+        margin-bottom: 6px;
+      }
+
+      header p {
+        font-size: 14px;
+        opacity: 0.9;
+      }
+
+      /* ===== MAIN ===== */
+      main {
+        flex: 1;
+        padding: 40px;
+      }
+
+      .container {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      /* FORM */
+      form {
+        width: 30%;
+      }
+
+      form h2 {
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      form input,
+      form select {
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+      }
+
+      form button {
+        width: 100%;
+        padding: 12px;
+        background: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      form button:hover {
+        background: #4338ca;
+      }
+
+      /* TABLE */
+      table {
+        width: 70%;
+        border-collapse: collapse;
+      }
+
+      thead {
+        background: #f1f5f9;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      th {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      tbody tr:hover {
+        background: #f9fafb;
+      }
+
+      button[data-action="edit"] {
+        background: #10b981;
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        margin-right: 4px;
+        cursor: pointer;
+      }
+
+      button[data-action="delete"] {
+        background: #ef4444;
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      button[data-action="edit"]:hover {
+        background: #059669;
+      }
+
+      button[data-action="delete"]:hover {
+        background: #dc2626;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background: #111827;
+        color: #9ca3af;
+        text-align: center;
+        padding: 14px;
+        font-size: 13px;
+      }
+
+      footer span {
+        color: #e5e7eb;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <h1>User Management System</h1>
+      <p>Modern JavaScript (ES6+) CRUD with JSON Server</p>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <div class="container">
+        <!-- FORM -->
+        <form id="userForm">
+          <h2>Add / Edit User</h2>
+
+          <input type="hidden" id="userId" />
+
+          <input type="text" id="name" placeholder="Full Name" required />
+          <input type="email" id="email" placeholder="Email Address" required />
+          <input type="text" id="job" placeholder="Job Title" required />
+          <select id="department" required>
+            <option value="" disabled selected>Select Department</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Design">Design</option>
+            <option value="Operations">Operations</option>
+          </select>
+
+          <button type="submit" id="submitBtn">Add User</button>
+        </form>
+
+        <!-- TABLE -->
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Job</th>
+              <th>Department</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="userTable"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        © <span>2026</span> Built with ❤️ using ES6, Fetch API & JSON Server
+      </p>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
